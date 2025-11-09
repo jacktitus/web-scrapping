@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quotes Collection</title>
+    <style>
+       body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    color: white;
+    text-shadow: 0 0 8px #00c6ff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+main {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.quote-box {
+    background: rgba(10, 10, 20, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+    opacity: 0;
+    transform: translateX(-50px);
+    animation: slideIn 0.8s ease-out forwards;
+}
+
+.quote-text {
+    font-style: italic;
+    font-size: 18px;
+    color: #00ffff;
+    text-shadow: 0 0 6px #00ffff;
+    margin-bottom: 10px;
+}
+
+.author {
+    color: #ff00ff;
+    font-weight: bold;
+    text-align: right;
+    text-shadow: 0 0 6px #ff00ff;
+}
+
+.tags {
+    color: #aaa;
+    font-size: 14px;
+    text-align: right;
+}
+
+footer {
+    text-align: center;
+    color: #00c6ff;
+    background: rgba(10, 10, 20, 0.9);
+    padding: 15px;
+    font-size: 14px;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Slide-in animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hover glow */
+.quote-box:hover {
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+    transform: translateY(-5px) scale(1.02);
+    transition: all 0.3s ease;
+}
+.search-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#searchInput {
+    width: 80%;
+    max-width: 500px;
+    padding: 10px 15px;
+    border: 1px solid #00ffff;
+    border-radius: 8px;
+    background-color: rgba(10, 10, 20, 0.8);
+    color: #00ffff;
+    font-size: 16px;
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+#searchInput:focus {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+    transform: scale(1.02);
+}
+
+
+    </style>
+</head>
+<body>
+    <header>Jack's Quotes Collection</header>
+
+    <main>
+        <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search quotes or authors...">
+</div>
+
+        {% for quote in quotes %}
+            <div class="quote-box">
+                <p class="quote-text">“{{ quote.text }}”</p>
+                <p class="author">- {{ quote.author }}</p>
+                <p class="tags">Tags: {{ quote.tags|join:", " }}</p>
+            </div>
+        {% endfor %}
+    </main>
+
+    <footer></footer>
+</body>
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const quoteBoxes = document.querySelectorAll(".quote-box");
+
+    searchInput.addEventListener("keyup", function() {
+        const filter = searchInput.value.toLowerCase();
+        quoteBoxes.forEach(box => {
+            const text = box.textContent.toLowerCase();
+            box.style.display = text.includes(filter) ? "block" : "none";
+        });
+    });
+</script>
+
+</html>
